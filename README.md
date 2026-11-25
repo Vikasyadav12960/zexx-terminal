@@ -1,5 +1,7 @@
 # ZEXX Terminal
 
+[20-day development journal and roadmap](journal/README.md)
+
 > A modular retro-inspired terminal environment built with Python.
 
 ![Python](https://img.shields.io/badge/Python-3.12+-blue)
