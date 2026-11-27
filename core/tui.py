@@ -1,4 +1,4 @@
-from textual.app import App, ComposeResult
+from textual.app import App, ComposeResult, SuspendNotSupported
 from textual.containers import Vertical, Horizontal
 from textual.widgets import Header, Footer, Static, ListView, ListItem, Label
 from textual.binding import Binding
@@ -87,7 +87,7 @@ class ZexxTerminal(App):
 
     BINDINGS = [
         Binding("q", "quit", "Quit"),
-        Binding("enter", "launch_selected", "Launch"),
+        Binding("enter", "launch_selected", "Launch", priority=True),
         Binding("r", "refresh", "Refresh"),
     ]
 
@@ -123,6 +123,7 @@ class ZexxTerminal(App):
                 "zexx > READY\n"
                 "ENTER  Launch    R  Refresh    Q  Quit",
                 id="terminal",
+                markup=False,
             )
 
         yield Footer()
@@ -144,6 +145,7 @@ class ZexxTerminal(App):
                     f"{app['name']}  "
                     f"({app['id']})",
                     classes="app-name",
+                    markup=False,
                 )
             )
 
@@ -180,12 +182,24 @@ class ZexxTerminal(App):
 
         terminal = self.query_one("#terminal", Static)
 
-        terminal.update(
-            f"zexx > Launching {app['name']}...\n"
-            "The application will open separately."
-        )
-
-        self.launcher.launch(app)
+        try:
+            with self.suspend():
+                try:
+                    code = self.launcher.launch(app)
+                    status = f"{app['name']} exited with code {code}."
+                except OSError as error:
+                    status = f"Could not launch {app['name']}: {error}"
+                except KeyboardInterrupt:
+                    status = f"{app['name']} interrupted."
+                print(status)
+                try:
+                    input("Press Enter to return to ZEXX...")
+                except (EOFError, KeyboardInterrupt):
+                    pass
+        except SuspendNotSupported:
+            status = "Opening an app requires a local terminal."
+        terminal.update(status)
+        app_list.focus()
 
 
 if __name__ == "__main__":
