@@ -6,13 +6,13 @@ class AppLauncher:
     def launch(self, app):
         entry = app["entry"]
 
-        if not entry.exists():
+        if not entry.is_file():
             raise FileNotFoundError(f"App entry not found: {entry}")
 
-        subprocess.run(
+        return subprocess.run(
             [sys.executable, str(entry)],
             check=False
-        )
+        ).returncode
 
     def launch_by_id(self, registry, app_id):
         app = registry.get(app_id)
