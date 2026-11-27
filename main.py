@@ -1,6 +1,7 @@
+import argparse
+
 from core.app_discovery import AppDiscovery
 from core.launcher import AppLauncher
-from core.tui import ZexxTerminal
 
 class ZexxTerminal:
     def __init__(self):
@@ -209,13 +210,16 @@ launch "System Info"
                 print("\n\nShutting down ZEXX...")
                 break
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Start ZEXX Terminal.")
+    parser.add_argument("--cli", action="store_true", help="open the command prompt")
+    args = parser.parse_args(argv)
+    if args.cli:
+        ZexxTerminal().run()
+    else:
+        from core.tui import ZexxTerminal as TerminalMenu
+        TerminalMenu().run()
 
-# ------------------------------------------------------
-# Entry point
-# ------------------------------------------------------
-if __name__ == "__main__":
-    terminal = ZexxTerminal()
-    terminal.run()
 
 if __name__ == "__main__":
-    ZexxTerminal().run()
+    main()
