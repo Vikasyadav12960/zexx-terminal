@@ -1,0 +1,6 @@
+{
+  "id": "projects",
+  "name": "Project Launcher",
+  "category": "tools",
+  "entry": "app.py"
+}
