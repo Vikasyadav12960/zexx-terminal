@@ -19,6 +19,8 @@ Select an app with the arrow keys and press **Enter**. Read its output and exit 
 
 Press **/** to search by name, ID or category. Enter moves focus to the results. Press **F** on a result to pin or unpin it. Refresh with **R** to see manifest errors.
 
+Set the palette with `python main.py --theme amber` or `--theme retro`. Set the startup interface with `--startup cli` or `--startup menu`. Use `--menu` or `--cli` for a one-time override. Pins survive a restart.
+
 ## 🖥️ Overview
 
 **ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
