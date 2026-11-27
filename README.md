@@ -17,6 +17,8 @@ Run `python main.py` for the menu or `python main.py --cli` for the command prom
 
 Select an app with the arrow keys and press **Enter**. Read its output and exit status, then press **Enter** to return to the same item.
 
+Press **/** to search by name, ID or category. Enter moves focus to the results. Press **F** on a result to pin or unpin it. Refresh with **R** to see manifest errors.
+
 ## 🖥️ Overview
 
 **ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
