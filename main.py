@@ -213,8 +213,22 @@ launch "System Info"
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Start ZEXX Terminal.")
     parser.add_argument("--cli", action="store_true", help="open the command prompt")
+    parser.add_argument("--menu", action="store_true", help="open the menu")
+    parser.add_argument("--theme", choices=["retro", "amber"], help="save the menu palette")
+    parser.add_argument("--startup", choices=["menu", "cli"], help="save the default interface")
     args = parser.parse_args(argv)
-    if args.cli:
+    from core.preferences import load_preferences, save_preferences
+    if args.cli and args.menu:
+        parser.error("choose one interface")
+    changes = {k: v for k, v in {"theme": args.theme, "startup": args.startup}.items() if v}
+    if changes:
+        try:
+            save_preferences(**changes)
+        except OSError as error:
+            parser.exit(1, f"Could not save preferences: {error}\n")
+        if not args.menu and not args.cli:
+            return
+    if args.cli or (not args.menu and load_preferences()["startup"] == "cli"):
         ZexxTerminal().run()
     else:
         from core.tui import ZexxTerminal as TerminalMenu
