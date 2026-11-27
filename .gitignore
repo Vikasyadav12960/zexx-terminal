@@ -31,3 +31,8 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+# Python package builds
+build/
+dist/
+*.egg-info/
