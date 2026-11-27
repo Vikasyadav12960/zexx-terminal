@@ -1,0 +1,6 @@
+{
+  "id": "system_monitor",
+  "name": "System Monitor",
+  "category": "tools",
+  "entry": "app.py"
+}
