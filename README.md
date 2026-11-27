@@ -25,6 +25,8 @@ With a Python 3.12+ virtual environment active, run `python -m pip install .` fr
 
 Open System Monitor for CPU and memory readings refreshed every second. Q closes the monitor, then Enter returns to the launcher.
 
+Open Cipher Lab, enter a message, then try Caesar shifts or Vigenère keywords. Choose decode to reverse a cipher. The app counts ASCII letters and preserves case and punctuation.
+
 ## 🖥️ Overview
 
 **ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
