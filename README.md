@@ -29,6 +29,8 @@ Open Cipher Lab, enter a message, then try Caesar shifts or Vigenère keywords. 
 
 Open Project Launcher, enter a folder once, then choose its saved number on later visits. Enter selects the latest project. Open the folder or type a local development command.
 
+Open Fly Sudoku Viewer and enter a Flight Lab JSON export. It displays completed Sudoku rounds, mode, moves and outcome. Enter reopens the latest export.
+
 ## 🖥️ Overview
 
 **ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
