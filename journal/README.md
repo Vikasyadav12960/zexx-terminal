@@ -4,7 +4,7 @@ This 20-day sprint runs from **26 November through 15 December 2026**. Each dail
 
 ## Daily entries
 
-The first entry is scheduled for 26 November. Links will appear here as entries are published.
+- [Day 1 · Unified startup](day-01/README.md)
 
 ## Starting point · 25 November
 
