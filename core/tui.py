@@ -1,6 +1,6 @@
 from textual.app import App, ComposeResult, SuspendNotSupported
 from textual.containers import Vertical, Horizontal
-from textual.widgets import Header, Footer, Static, ListView, ListItem, Label
+from textual.widgets import Header, Footer, Static, ListView, ListItem, Label, Input
 from textual.binding import Binding
 
 from core.app_discovery import AppDiscovery
@@ -87,7 +87,8 @@ class ZexxTerminal(App):
 
     BINDINGS = [
         Binding("q", "quit", "Quit"),
-        Binding("enter", "launch_selected", "Launch", priority=True),
+        Binding("slash", "search", "Search"),
+        Binding("f", "favorite", "Pin"),
         Binding("r", "refresh", "Refresh"),
     ]
 
@@ -98,6 +99,8 @@ class ZexxTerminal(App):
         self.launcher = AppLauncher()
 
         self.apps = []
+        self.catalog = []
+        self.favorites = set()
 
     def compose(self) -> ComposeResult:
         yield Header()
@@ -117,6 +120,7 @@ class ZexxTerminal(App):
                 id="apps-header",
             )
 
+            yield Input(placeholder="Search by name, ID or category", id="search")
             yield ListView(id="apps")
 
             yield Static(
@@ -128,41 +132,49 @@ class ZexxTerminal(App):
 
         yield Footer()
 
-    def on_mount(self) -> None:
-        self.refresh_apps()
+    async def on_mount(self):
+        await self.action_refresh()
+        self.query_one(ListView).focus()
 
-    def refresh_apps(self) -> None:
-        self.apps = self.discovery.discover()
+    def action_search(self):
+        self.query_one(Input).focus()
 
-        app_list = self.query_one("#apps", ListView)
+    async def action_refresh(self):
+        self.catalog = self.discovery.discover()
+        await self.render_library()
+        if self.discovery.errors:
+            self.notify("\n".join(self.discovery.errors), title="Manifest errors", severity="warning")
 
-        app_list.clear()
-
-        for app in self.apps:
-            item = ListItem(
-                Label(
-                    f"[{app['category'].upper()}]  "
-                    f"{app['name']}  "
-                    f"({app['id']})",
-                    classes="app-name",
-                    markup=False,
-                )
-            )
-
-            app_list.append(item)
-
-        if self.apps:
-            app_list.index = 0
-
-    def action_refresh(self) -> None:
-        self.refresh_apps()
-
-        terminal = self.query_one("#terminal", Static)
-
-        terminal.update(
-            "zexx > APPLICATIONS REFRESHED\n"
-            "ENTER  Launch    R  Refresh    Q  Quit"
+    async def render_library(self):
+        listing = self.query_one(ListView)
+        query = self.query_one(Input).value.strip().casefold()
+        selected = self.apps[listing.index]["id"] if listing.index is not None and listing.index < len(self.apps) else None
+        self.apps = sorted(
+            (app for app in self.catalog if any(query in app[k].casefold() for k in ("name", "id", "category"))),
+            key=lambda app: (app["id"] not in self.favorites, app["name"].casefold()),
         )
+        await listing.clear()
+        for app in self.apps:
+            pin = "★ " if app["id"] in self.favorites else ""
+            await listing.append(ListItem(Label(f"{pin}[{app['category']}]  {app['name']}  ({app['id']})", markup=False)))
+        if self.apps:
+            listing.index = next((i for i, app in enumerate(self.apps) if app["id"] == selected), 0)
+        self.query_one("#terminal", Static).update(f"{len(self.apps)} matching apps")
+
+    async def on_input_changed(self, event: Input.Changed):
+        await self.render_library()
+
+    def on_input_submitted(self, event: Input.Submitted):
+        self.query_one(ListView).focus()
+
+    async def action_favorite(self):
+        listing = self.query_one(ListView)
+        if listing.has_focus and listing.index is not None:
+            self.favorites.symmetric_difference_update({self.apps[listing.index]["id"]})
+            await self.render_library()
+
+    def on_list_view_selected(self, event: ListView.Selected):
+        self.action_launch_selected()
 
     def action_launch_selected(self) -> None:
         if not self.apps:
