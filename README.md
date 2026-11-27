@@ -15,6 +15,8 @@
 
 Run `python main.py` for the menu or `python main.py --cli` for the command prompt. Type `exit` to leave the prompt.
 
+Select an app with the arrow keys and press **Enter**. Read its output and exit status, then press **Enter** to return to the same item.
+
 ## 🖥️ Overview
 
 **ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
