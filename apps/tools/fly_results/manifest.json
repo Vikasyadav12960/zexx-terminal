@@ -1,0 +1,6 @@
+{
+  "id": "fly_results",
+  "name": "Fly Sudoku Viewer",
+  "category": "tools",
+  "entry": "app.py"
+}
