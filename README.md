@@ -27,6 +27,8 @@ Open System Monitor for CPU and memory readings refreshed every second. Q closes
 
 Open Cipher Lab, enter a message, then try Caesar shifts or Vigenère keywords. Choose decode to reverse a cipher. The app counts ASCII letters and preserves case and punctuation.
 
+Open Project Launcher, enter a folder once, then choose its saved number on later visits. Enter selects the latest project. Open the folder or type a local development command.
+
 ## 🖥️ Overview
 
 **ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
