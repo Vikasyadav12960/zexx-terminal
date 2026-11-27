@@ -5,6 +5,7 @@ from textual.binding import Binding
 
 from core.app_discovery import AppDiscovery
 from core.launcher import AppLauncher
+from core.preferences import load_preferences, save_preferences
 
 
 class ZexxTerminal(App):
@@ -80,6 +81,13 @@ class ZexxTerminal(App):
         text-style: bold;
     }
 
+    Screen.amber, Screen.amber .app-name, Screen.amber #title {
+        color: #ffbf45;
+    }
+    Screen.amber #apps, Screen.amber #terminal {
+        border: round #ba862a;
+    }
+
     .app-category {
         color: #888888;
     }
@@ -100,7 +108,7 @@ class ZexxTerminal(App):
 
         self.apps = []
         self.catalog = []
-        self.favorites = set()
+        self.favorites = set(load_preferences()['favorites'])
 
     def compose(self) -> ComposeResult:
         yield Header()
@@ -133,6 +141,7 @@ class ZexxTerminal(App):
         yield Footer()
 
     async def on_mount(self):
+        self.screen.set_class(load_preferences()["theme"] == "amber", "amber")
         await self.action_refresh()
         self.query_one(ListView).focus()
 
@@ -170,7 +179,13 @@ class ZexxTerminal(App):
     async def action_favorite(self):
         listing = self.query_one(ListView)
         if listing.has_focus and listing.index is not None:
-            self.favorites.symmetric_difference_update({self.apps[listing.index]["id"]})
+            updated = self.favorites ^ {self.apps[listing.index]["id"]}
+            try:
+                save_preferences(favorites=sorted(updated))
+            except OSError as error:
+                self.notify(str(error), title="Could not save favorites", severity="error")
+                return
+            self.favorites = updated
             await self.render_library()
 
     def on_list_view_selected(self, event: ListView.Selected):
