@@ -31,6 +31,8 @@ Open Project Launcher, enter a folder once, then choose its saved number on late
 
 Open Fly Sudoku Viewer and enter a Flight Lab JSON export. It displays completed Sudoku rounds, mode, moves and outcome. Enter reopens the latest export.
 
+The home screen shows pinned apps, your latest project, and the latest Flight Lab export. Open Project Launcher or Fly Sudoku Viewer and press Enter at the path prompt to resume.
+
 ## 🖥️ Overview
 
 **ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
