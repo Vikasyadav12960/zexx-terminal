@@ -23,6 +23,8 @@ Set the palette with `python main.py --theme amber` or `--theme retro`. Set the 
 
 With a Python 3.12+ virtual environment active, run `python -m pip install .` from the repository. Then use `zexx` or `zexx --cli` from any folder. In the prompt, type `apps` to list bundled apps and `launch system_info` to run one.
 
+Open System Monitor for CPU and memory readings refreshed every second. Q closes the monitor, then Enter returns to the launcher.
+
 ## 🖥️ Overview
 
 **ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
