@@ -11,6 +11,10 @@
 
 ---
 
+## Running ZEXX
+
+Run `python main.py` for the menu or `python main.py --cli` for the command prompt. Type `exit` to leave the prompt.
+
 ## 🖥️ Overview
 
 **ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
