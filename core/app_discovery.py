@@ -3,8 +3,8 @@ import json
 
 
 class AppDiscovery:
-    def __init__(self, apps_dir="apps"):
-        self.apps_dir = Path(apps_dir)
+    def __init__(self, apps_dir=None):
+        self.apps_dir = Path(apps_dir) if apps_dir is not None else Path(__file__).resolve().parent.parent / "apps"
         self.errors = []
 
     def discover(self):
