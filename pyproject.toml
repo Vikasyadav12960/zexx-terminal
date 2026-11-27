@@ -36,6 +36,7 @@ classifiers = [
 dependencies = [
     "textual>=8.2.8",
     "rich>=15.0.0",
+    "platformdirs>=4.11.0",
     "psutil>=7.2.2"
 ]
 
@@ -43,3 +44,15 @@ dependencies = [
 Homepage = "https://github.com/Vikasyadav12960/zexx-terminal"
 Repository = "https://github.com/Vikasyadav12960/zexx-terminal"
 Issues = "https://github.com/Vikasyadav12960/zexx-terminal/issues"
+
+[project.scripts]
+zexx = "main:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["core", "apps", "apps.*"]
+
+[tool.setuptools.package-data]
+"*" = ["manifest.json"]
