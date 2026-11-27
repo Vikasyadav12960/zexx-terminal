@@ -1,3 +1,6 @@
+import json
+from core.preferences import settings_path
+
 from textual.app import App, ComposeResult, SuspendNotSupported
 from textual.containers import Vertical, Horizontal
 from textual.widgets import Header, Footer, Static, ListView, ListItem, Label, Input
@@ -128,6 +131,7 @@ class ZexxTerminal(App):
                 id="apps-header",
             )
 
+            yield Static(id="dashboard", markup=False)
             yield Input(placeholder="Search by name, ID or category", id="search")
             yield ListView(id="apps")
 
@@ -144,6 +148,23 @@ class ZexxTerminal(App):
         self.screen.set_class(load_preferences()["theme"] == "amber", "amber")
         await self.action_refresh()
         self.query_one(ListView).focus()
+
+    def update_dashboard(self):
+        directory = settings_path().parent
+        try:
+            projects = json.loads((directory / "projects.json").read_text(encoding="utf8"))
+            project = str(projects[0]) if isinstance(projects, list) and projects else "None yet"
+        except (OSError, ValueError):
+            project = "None yet"
+        try:
+            run = (directory / "recent-run.txt").read_text(encoding="utf8")
+        except OSError:
+            run = "None yet"
+        names = [app["name"] for app in self.catalog if app["id"] in self.favorites]
+        self.query_one("#dashboard", Static).update(
+            f"Favorites: {', '.join(names) or 'None yet'}\n"
+            f"Project Launcher: {project}\nFly Sudoku Viewer: {run}"
+        )
 
     def action_search(self):
         self.query_one(Input).focus()
@@ -168,6 +189,7 @@ class ZexxTerminal(App):
             await listing.append(ListItem(Label(f"{pin}[{app['category']}]  {app['name']}  ({app['id']})", markup=False)))
         if self.apps:
             listing.index = next((i for i, app in enumerate(self.apps) if app["id"] == selected), 0)
+        self.update_dashboard()
         self.query_one("#terminal", Static).update(f"{len(self.apps)} matching apps")
 
     async def on_input_changed(self, event: Input.Changed):
@@ -226,6 +248,7 @@ class ZexxTerminal(App):
         except SuspendNotSupported:
             status = "Opening an app requires a local terminal."
         terminal.update(status)
+        self.update_dashboard()
         app_list.focus()
 
 
