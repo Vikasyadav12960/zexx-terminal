@@ -1,0 +1,6 @@
+{
+  "id": "cipher_lab",
+  "name": "Cipher Lab",
+  "category": "tools",
+  "entry": "app.py"
+}
