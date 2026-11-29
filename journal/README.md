@@ -30,6 +30,12 @@ This 20-day sprint runs from **26 November through 15 December 2026**. Each dail
 - [Day 14 · Local package management](day-14/README.md)
 - [Day 15 · Curated catalog](day-15/README.md)
 
+- [Day 16 · Background jobs](day-16/README.md)
+- [Day 17 · Saved workspaces](day-17/README.md)
+- [Day 18 · Repeatable grid workflows](day-18/README.md)
+- [Day 19 · Optional local AI](day-19/README.md)
+- [Day 20 · Release verification](day-20/README.md)
+
 ## Starting point · 25 November
 
 ZEXX already has manifest discovery, a subprocess launcher, a Textual menu, a command prompt, System Info, and a Snake game. Source inspection shows that main.py shadows the imported menu class and starts the command prompt twice. The latest pre-sprint commit also shows a failing check. Day 1 starts with the entry point and a review of that check.
