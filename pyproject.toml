@@ -56,3 +56,4 @@ include = ["core", "apps", "apps.*"]
 
 [tool.setuptools.package-data]
 "*" = ["manifest.json"]
+"core" = ["catalog/*/manifest.json", "catalog/*/app.py"]
