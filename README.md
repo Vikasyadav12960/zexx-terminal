@@ -64,6 +64,29 @@ Quick Notes comes in the offline catalog. Read its source, install it once, then
 .\.venv\Scripts\zexx.exe launch quick_notes
 ```
 
+## Run a small experiment
+
+From the project folder in PowerShell, save a workspace and start a grid-navigation run. The agent learns to move from the top left to the bottom right of an empty board. Each workspace remembers its project folder, board size, training episodes, seed, optional chat model, and run IDs.
+
+```powershell
+$zexx = ".\.venv\Scripts\zexx.exe"
+& $zexx workspace save demo --project . --board 5 --episodes 500 --seed 7
+$run = & $zexx workflow run demo
+& $zexx --menu
+```
+
+Open **Background Jobs** in the menu. Select a run with the arrow keys to read its log. Press **S** to request a stop during training or **Esc** to return to the launcher. The worker continues when you leave the menu. After it finishes, try these in PowerShell.
+
+```powershell
+& $zexx jobs logs $run
+& $zexx workflow replay $run
+& $zexx workflow ask $run "Did the agent reach the goal?"
+```
+
+Replay prints the actual route as zero-based row and column coordinates. Run `workspace open demo` next time to recover the settings and run IDs. Start another run with `workflow run demo` to repeat the experiment. Editing a workspace affects future runs. Earlier runs keep their original settings and results.
+
+The question command always reports the run ID and measured outcome. For a conversational answer, start a local service that supports OpenAI-compatible chat completions on `127.0.0.1:11434`. Add `--model YOUR_INSTALLED_MODEL` to the workspace save command **before** starting a run. Only the question and recorded grid metrics go to the service. If it is offline, you still get the measured result.
+
 ## Working on ZEXX
 
 Use `.\.venv\Scripts\zexx.exe --cli` for the text prompt. Type `apps` to see app IDs, `launch system_info` to open an app, and `exit` to leave. To save a preference, run `.\.venv\Scripts\zexx.exe --theme amber` or `.\.venv\Scripts\zexx.exe --startup cli` from PowerShell.
