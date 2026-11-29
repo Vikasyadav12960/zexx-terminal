@@ -1,0 +1,7 @@
+{
+  "id": "job_monitor",
+  "name": "Background Jobs",
+  "category": "tools",
+  "entry": "app.py",
+  "mode": "embedded"
+}
