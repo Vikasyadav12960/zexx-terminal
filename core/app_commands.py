@@ -11,6 +11,8 @@ CATALOG = {"quick_notes": Path(__file__).parent / "catalog" / "quick_notes"}
 
 def configure(parser):
     commands = parser.add_subparsers(dest="command")
+    from core import experiment_commands
+    experiment_commands.configure(commands)
     commands.add_parser("new", help="create a discoverable stopwatch starter").add_argument("id")
     commands.add_parser("launch", help="run an app by ID").add_argument("id")
     package = commands.add_parser("package", help="manage trusted local apps")
@@ -28,6 +30,10 @@ def configure(parser):
 
 def execute(args, parser):
     try:
+        if args.command in ("workspace", "workflow", "jobs"):
+            from core.experiment_commands import execute as experiment
+            print(experiment(args))
+            return
         if args.command == "launch":
             from core.app_discovery import AppDiscovery
             from core.launcher import AppLauncher
