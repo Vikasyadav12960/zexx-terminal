@@ -27,7 +27,7 @@ class PreferenceTests(unittest.TestCase):
                 self.assertEqual(load_preferences()["theme"], "retro")
 
     def test_one_cli_exit(self):
-        result = subprocess.run([sys.executable, "main.py", "--cli"], input="exit\n",
+        result = subprocess.run([sys.executable, "-m", "main", "--cli"], input="exit\n",
                                 capture_output=True, text=True, timeout=10, check=True,
                                 encoding="utf8", env={**os.environ, "PYTHONUTF8": "1"})
         self.assertEqual(result.stdout.count("Shutting down ZEXX"), 1)
