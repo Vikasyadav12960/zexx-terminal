@@ -3,7 +3,7 @@ import os
 from core.command import Command, CommandEngine
 
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def help_command(engine: CommandEngine, args: list[str]) -> str:
