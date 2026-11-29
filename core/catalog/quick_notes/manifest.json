@@ -1,0 +1,8 @@
+{
+  "id": "quick_notes",
+  "name": "Quick Notes",
+  "category": "tools",
+  "entry": "app.py",
+  "version": "1.0.0",
+  "api": 1
+}
