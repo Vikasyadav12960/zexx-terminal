@@ -33,6 +33,12 @@ Open Fly Sudoku Viewer and enter a Flight Lab JSON export. It displays completed
 
 The home screen shows pinned apps, your latest project, and the latest Flight Lab export. Open Project Launcher or Fly Sudoku Viewer and press Enter at the path prompt to resume.
 
+## Build and install apps
+
+Run `zexx new stopwatch` to generate a working starter, then `zexx launch stopwatch` to time your first lap. Open **Workspace Paths** from the menu to locate saved app data. Escape returns to your selection.
+
+Browse optional apps with `zexx catalog list`. Inspect the source with `zexx catalog show quick_notes`, install it with `zexx catalog install quick_notes`, and open it with `zexx launch quick_notes`. The [app author guide](docs/app-api.md) covers settings, embedded screens, package updates, rollback, and removal.
+
 ## 🖥️ Overview
 
 **ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
