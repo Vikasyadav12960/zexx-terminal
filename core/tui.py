@@ -167,9 +167,12 @@ class ZexxTerminal(App):
         )
 
     def action_search(self):
-        self.query_one(Input).focus()
+        if len(self.screen_stack) == 1:
+            self.query_one(Input).focus()
 
     async def action_refresh(self):
+        if len(self.screen_stack) > 1:
+            return
         self.catalog = self.discovery.discover()
         await self.render_library()
         if self.discovery.errors:
@@ -193,12 +196,16 @@ class ZexxTerminal(App):
         self.query_one("#terminal", Static).update(f"{len(self.apps)} matching apps")
 
     async def on_input_changed(self, event: Input.Changed):
-        await self.render_library()
+        if event.input.id == "search" and len(self.screen_stack) == 1:
+            await self.render_library()
 
     def on_input_submitted(self, event: Input.Submitted):
-        self.query_one(ListView).focus()
+        if event.input.id == "search" and len(self.screen_stack) == 1:
+            self.query_one(ListView).focus()
 
     async def action_favorite(self):
+        if len(self.screen_stack) > 1:
+            return
         listing = self.query_one(ListView)
         if listing.has_focus and listing.index is not None:
             updated = self.favorites ^ {self.apps[listing.index]["id"]}
@@ -211,7 +218,8 @@ class ZexxTerminal(App):
             await self.render_library()
 
     def on_list_view_selected(self, event: ListView.Selected):
-        self.action_launch_selected()
+        if event.list_view.id == "apps" and len(self.screen_stack) == 1:
+            self.action_launch_selected()
 
     def action_launch_selected(self) -> None:
         if not self.apps:
@@ -231,6 +239,13 @@ class ZexxTerminal(App):
 
         terminal = self.query_one("#terminal", Static)
 
+        if app.get("mode") == "embedded":
+            from core.embedded import load_screen
+            try:
+                self.push_screen(load_screen(app), lambda _: app_list.focus())
+            except Exception as error:
+                terminal.update(f"Could not open {app['name']}: {error}")
+            return
         try:
             with self.suspend():
                 try:
