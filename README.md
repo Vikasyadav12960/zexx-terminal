@@ -1,86 +1,77 @@
 # ZEXX Terminal
 
-[20-day development journal and roadmap](journal/README.md)
+ZEXX is a keyboard-driven launcher for small Python apps. Open it when you want to check your system, play Snake, or get back to a project without hunting for its folder.
 
-> A modular retro-inspired terminal environment built with Python.
+## First time opening the project?
 
-![Python](https://img.shields.io/badge/Python-3.12+-blue)
-![Textual](https://img.shields.io/badge/Textual-8.2.8-purple)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Active%20Development-orange)
+In VS Code, choose **File → Open Folder** and select the `zexx-terminal` folder. You should see `main.py` and `pyproject.toml` side by side. Choose **Terminal → New Terminal**. On Windows, use PowerShell for the commands below.
 
----
+You'll need Python 3.12 or newer. Run `py -3 --version` to check. If the launcher is missing, install Python 3.12 or newer with the Windows Python launcher, then reopen the terminal.
 
-## Running ZEXX
+**1. Set up ZEXX once.** Run these commands from the project folder. The first creates a private Python environment in `.venv`. The second installs ZEXX and its dependencies there. The editable install picks up your Python source changes as you work.
 
-Run `python main.py` for the menu or `python main.py --cli` for the command prompt. Type `exit` to leave the prompt.
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+```
 
-Select an app with the arrow keys and press **Enter**. Read its output and exit status, then press **Enter** to return to the same item.
+**2. Open the menu.** Run this now and use the same command next time you open the project.
 
-Press **/** to search by name, ID or category. Enter moves focus to the results. Press **F** on a result to pin or unpin it. Refresh with **R** to see manifest errors.
+```powershell
+.\.venv\Scripts\zexx.exe --menu
+```
 
-Set the palette with `python main.py --theme amber` or `--theme retro`. Set the startup interface with `--startup cli` or `--startup menu`. Use `--menu` or `--cli` for a one-time override. Pins survive a restart.
+**3. Try System Info.** Press **/**, type `system_info`, and press **Enter** to focus the result. Press **Enter** again to launch it. You'll see your operating system and CPU count. Press **Enter** at the return prompt to go back to the same selection. Press **F** to pin it for next time, or **Q** to quit.
 
-With a Python 3.12+ virtual environment active, run `python -m pip install .` from the repository. Then use `zexx` or `zexx --cli` from any folder. In the prompt, type `apps` to list bundled apps and `launch system_info` to run one.
+On macOS or Linux, run the equivalent commands from the project folder with Python 3.12 or newer:
 
-Open System Monitor for CPU and memory readings refreshed every second. Q closes the monitor, then Enter returns to the launcher.
+```sh
+python3 -m venv .venv
+./.venv/bin/python -m pip install -e .
+./.venv/bin/zexx --menu
+```
 
-Open Cipher Lab, enter a message, then try Caesar shifts or Vigenère keywords. Choose decode to reverse a cipher. The app counts ASCII letters and preserves case and punctuation.
+## What to open next
 
-Open Project Launcher, enter a folder once, then choose its saved number on later visits. Enter selects the latest project. Open the folder or type a local development command.
+| If you want to… | Open this app |
+| --- | --- |
+| Watch CPU and memory use change live | **System Monitor**. Press **Q** to close it. |
+| Encode a message and decode it again | **Cipher Lab**. Try a Caesar shift, then decode with the same shift. |
+| Get back to a folder you work in | **Project Launcher**. Enter its path once, then pick it from the saved list. |
+| Review a Fly Sudoku training run | **Fly Sudoku Viewer**. Give it a Flight Lab JSON export to see the results by round. |
+| Find where ZEXX stores apps and data | **Workspace Paths**. Press **Esc** to return to the menu. |
 
-Open Fly Sudoku Viewer and enter a Flight Lab JSON export. It displays completed Sudoku rounds, mode, moves and outcome. Enter reopens the latest export.
+Use the arrow keys to move through the menu. Press **R** after adding an app to refresh the list. If the results still look filtered, press **/** and clear the search text.
 
-The home screen shows pinned apps, your latest project, and the latest Flight Lab export. Open Project Launcher or Fly Sudoku Viewer and press Enter at the path prompt to resume.
+## Make your first app
 
-## Build and install apps
+Quit the menu and run these in PowerShell. The first command prints the folder containing your new stopwatch. Open its `app.py` in VS Code if you want to change how it works.
 
-Run `zexx new stopwatch` to generate a working starter, then `zexx launch stopwatch` to time your first lap. Open **Workspace Paths** from the menu to locate saved app data. Escape returns to your selection.
+```powershell
+.\.venv\Scripts\zexx.exe new stopwatch
+.\.venv\Scripts\zexx.exe launch stopwatch
+```
 
-Browse optional apps with `zexx catalog list`. Inspect the source with `zexx catalog show quick_notes`, install it with `zexx catalog install quick_notes`, and open it with `zexx launch quick_notes`. The [app author guide](docs/app-api.md) covers settings, embedded screens, package updates, rollback, and removal.
+Press **Enter** to start timing, then **Enter** again to save a lap. Create the starter once. Use the launch command whenever you want to run it again.
 
-## 🖥️ Overview
+## Install Quick Notes
 
-**ZEXX Terminal** is a modular terminal environment inspired by classic DOS systems, CRT interfaces, and retro computer terminals.
+Quick Notes comes in the offline catalog. Read its source, install it once, then launch it to save a note. Open it again to read what you wrote.
 
-The project is being built as a lightweight platform where applications can be discovered, registered, and launched automatically through a simple folder-and-manifest architecture.
+```powershell
+.\.venv\Scripts\zexx.exe catalog show quick_notes
+.\.venv\Scripts\zexx.exe catalog install quick_notes
+.\.venv\Scripts\zexx.exe launch quick_notes
+```
 
-The long-term goal is to turn ZEXX into a small extensible terminal ecosystem containing utilities, games, tools, themes, and eventually AI-powered features.
+## Working on ZEXX
 
----
+Use `.\.venv\Scripts\zexx.exe --cli` for the text prompt. Type `apps` to see app IDs, `launch system_info` to open an app, and `exit` to leave. To save a preference, run `.\.venv\Scripts\zexx.exe --theme amber` or `.\.venv\Scripts\zexx.exe --startup cli` from PowerShell.
 
-## 🚧 Current Status
+After editing code, run the tests from the project folder:
 
-ZEXX is currently in **early core development**.
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
-The current version has moved beyond the initial project foundation and now includes:
-
-- Application discovery
-- Manifest-based application definitions
-- Application registry
-- Application launcher
-- Textual-based terminal UI
-- Keyboard-based application selection
-- Application launching from the TUI
-- System information utility
-- Basic command architecture
-- GitHub Actions CI foundation
-- Retro-inspired bordered interface
-
-The current focus is improving the core experience, performance, reliability, and preparing the project for the eventual **v1.0.0 stable release**.
-
----
-
-## ✨ Current Features
-
-### 🔎 Application Discovery
-
-ZEXX automatically searches the `apps/` directory for application manifests.
-
-Each application can define:
-
-```text
-name
-id
-category
-entry
+The [app author guide](docs/app-api.md) covers settings, embedded screens, and package rollback. The [development journal](journal/README.md) records what shipped each sprint day and how it was tested.
