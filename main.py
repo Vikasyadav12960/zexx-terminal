@@ -216,7 +216,11 @@ def main(argv=None):
     parser.add_argument("--menu", action="store_true", help="open the menu")
     parser.add_argument("--theme", choices=["retro", "amber"], help="save the menu palette")
     parser.add_argument("--startup", choices=["menu", "cli"], help="save the default interface")
+    from core import app_commands
+    app_commands.configure(parser)
     args = parser.parse_args(argv)
+    if args.command:
+        return app_commands.execute(args, parser)
     from core.preferences import load_preferences, save_preferences
     if args.cli and args.menu:
         parser.error("choose one interface")
