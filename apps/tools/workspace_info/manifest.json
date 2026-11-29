@@ -1,0 +1,8 @@
+{
+  "id": "workspace_info",
+  "name": "Workspace Paths",
+  "category": "tools",
+  "entry": "app.py",
+  "mode": "embedded",
+  "api": 1
+}
