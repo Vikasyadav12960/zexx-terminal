@@ -4,7 +4,7 @@ ZEXX is a keyboard-driven launcher for small Python apps. Open it when you want 
 
 Version 0.2.0 adds saved workspaces, background training jobs, and replayable grid experiments to the launcher. Start with System Info below, or jump to [Run a small experiment](#run-a-small-experiment) to train an agent and inspect its route.
 
-**Release verification.** At [`d779cbd`](https://github.com/Vikasyadav12960/zexx-terminal/commit/d779cbd50a655c1fcf3ebdd60942439db2792f94), all 13 tests passed against a clean Linux wheel installation. Ubuntu CI passed. Windows CI failed during the installed-wheel check, so cross-platform release verification remains open. [View the CI run](https://github.com/Vikasyadav12960/zexx-terminal/actions/runs/46271363881).
+**Release verification.** The Windows and Ubuntu jobs both passed the clean wheel installation check at [`2eb23fa`](https://github.com/Vikasyadav12960/zexx-terminal/commit/2eb23fa5708ff77aa1d8fabec607344b2cab26b2). Each job installed ZEXX, launched System Info from outside the checkout, installed Quick Notes, started a grid workflow, and ran the test suite. [View the CI run](https://github.com/Vikasyadav12960/zexx-terminal/actions/runs/46363344587).
 
 ## First time opening the project?
 
