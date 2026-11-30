@@ -68,7 +68,7 @@ class ExperimentTests(unittest.TestCase):
         spec = json.loads(result)
         self.assertEqual(spec["runs"], [run])
         self.assertEqual(spec["board"], 12)
-        self.assertEqual(Path(spec["project"]), self.folder)
+        self.assertEqual(Path(spec["project"]), self.folder.resolve())
 
 
 class MonitorTests(unittest.IsolatedAsyncioTestCase):
