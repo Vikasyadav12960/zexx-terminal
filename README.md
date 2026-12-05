@@ -4,16 +4,6 @@ ZEXX is a keyboard-driven launcher for small Python apps. Open it when you want 
 
 Version 0.2.0 adds saved workspaces, background training jobs, and replayable grid experiments to the launcher. Start with System Info below, or jump to [Run a small experiment](#run-a-small-experiment) to train an agent and inspect its route.
 
-## Release progress
-
-| Milestone | What you can try |
-| --- | --- |
-| [Installable command](journal/day-05/README.md) | Install the wheel and run `zexx` from outside the project folder. |
-| [Live System Monitor](journal/day-06/README.md) | Watch CPU and memory readings refresh in the menu. |
-| [Cipher Lab](journal/day-07/README.md) | Encode and decode text with Caesar or Vigenère. |
-
-The Windows and Ubuntu jobs passed the clean wheel installation check and all 16 tests. Each job launched System Info from outside the checkout, installed Quick Notes, and started a grid workflow. [View the verification run](https://github.com/Vikasyadav12960/zexx-terminal/actions/runs/46363685486).
-
 ## First time opening the project?
 
 In VS Code, choose **File → Open Folder** and select the `zexx-terminal` folder. You should see `main.py` and `pyproject.toml` side by side. Choose **Terminal → New Terminal**. On Windows, use PowerShell for the commands below.
@@ -109,7 +99,7 @@ After editing code, run the tests from the project folder:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The [app author guide](docs/app-api.md) covers settings, embedded screens, and package rollback. The [development journal](journal/README.md) records what shipped each sprint day and how it was tested.
+The [app author guide](docs/app-api.md) covers settings, embedded screens, and package rollback.
 
 ## Try an installed wheel in a clean workspace
 
