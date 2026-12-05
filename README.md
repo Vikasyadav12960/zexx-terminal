@@ -110,3 +110,7 @@ After editing code, run the tests from the project folder:
 ```
 
 The [app author guide](docs/app-api.md) covers settings, embedded screens, and package rollback. The [development journal](journal/README.md) records what shipped each sprint day and how it was tested.
+
+## Try an installed wheel in a clean workspace
+
+In PowerShell, set `$env:ZEXX_APP_HOME` to an empty directory you own before launching ZEXX. Installed app packages and their workspace data go there. Menu preferences use the operating system’s user configuration directory. Run `zexx launch system_info` using the executable in your virtual environment to check that the installed wheel can find its bundled apps outside the source checkout. Remove the environment override to return to your usual workspace.

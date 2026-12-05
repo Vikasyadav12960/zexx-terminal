@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "A modular retro-inspired terminal operating environment built with Python."
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
+license = "MIT"
 
 authors = [
     { name = "Vikas Yadav" }
@@ -26,7 +26,6 @@ keywords = [
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Environment :: Console",
     "Topic :: Games/Entertainment",
